@@ -7,11 +7,13 @@ import { Guide } from "@/components/site/sections/Guide";
 import { Problem } from "@/components/site/sections/Problem";
 import { Restorations } from "@/components/site/sections/Restorations";
 import { Services } from "@/components/site/sections/Services";
+import { SpareParts } from "@/components/site/sections/SpareParts";
 import { Stakes } from "@/components/site/sections/Stakes";
 import { Success } from "@/components/site/sections/Success";
 import { Testimonials } from "@/components/site/sections/Testimonials";
 import { getCatalog } from "@/lib/content/products";
 import { getBusinessSettings, getSections, getVisibleTestimonials } from "@/lib/content/queries";
+import { leadTypeForCategory } from "@/lib/content/spare-parts";
 
 // Landing en el orden de la historia StoryBrand (FR-001).
 export default async function HomePage() {
@@ -22,7 +24,11 @@ export default async function HomePage() {
     getCatalog(),
   ]);
   const cta = sections.hero.primaryCta;
-  const productOptions = catalog.all.map(({ slug, name }) => ({ slug, name }));
+  const productOptions = catalog.all.map(({ slug, name, category }) => ({
+    slug,
+    name,
+    type: leadTypeForCategory(category.slug),
+  }));
 
   return (
     <>
@@ -36,6 +42,7 @@ export default async function HomePage() {
       <Brands />
       <Services content={sections.services} ctaLabel={cta} />
       <FeaturedProducts catalog={catalog} featured={sections.featured} />
+      <SpareParts catalog={catalog} />
       <Restorations ctaLabel={cta} />
       <Stakes content={sections.stakes} ctaLabel={cta} />
       <Success content={sections.success} ctaLabel={cta} />

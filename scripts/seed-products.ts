@@ -80,7 +80,7 @@ async function main() {
     const values = {
       slug: product.slug,
       name: product.name,
-      brand: product.brand,
+      brand: product.brand ?? null,
       categoryId: categoryIds.get(product.categorySlug)!,
       shortDescription: product.shortDescription,
       description: product.description,

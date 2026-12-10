@@ -14,7 +14,8 @@ import { toWhatsAppLink } from "@/lib/leads/phone";
 import { COUNTRIES, COUNTRY_LABELS, type LeadType } from "@/lib/validation/lead-constants";
 import type { Sections } from "@/lib/validation/content";
 
-export type QuoteFormProduct = { slug: string; name: string };
+/** `type`: tipo de solicitud que se preselecciona (los repuestos, «repuesto»; el resto, «equipo»). */
+export type QuoteFormProduct = { slug: string; name: string; type?: LeadType };
 
 type QuoteFormProps = {
   content: Sections["quote_form"];
@@ -95,8 +96,8 @@ function QuoteFormInner({ content, whatsapp, product, onClearProduct, onReset }:
     meta.current = { submissionId: newSubmissionId(), renderedAt: Date.now() };
   }, []);
 
-  // Desde la ficha de un producto, el tipo «equipo» queda elegido si la persona no eligió otro.
-  const type = values.type || (product ? "equipo" : "");
+  // Desde la ficha de un producto, su tipo («equipo» o «repuesto») queda elegido si la persona no eligió otro.
+  const type = values.type || (product ? (product.type ?? "equipo") : "");
 
   useEffect(() => {
     if (!pending) submitting.current = false;

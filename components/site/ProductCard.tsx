@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRightIcon } from "@/components/ui/icons";
 import type { CatalogProduct } from "@/lib/content/products";
+import { isSparePartCategory } from "@/lib/content/spare-parts";
 
 type Props = {
   product: CatalogProduct;
@@ -15,22 +16,42 @@ export function ProductCard({ product, featured = false, compact = false }: Prop
   const cover = product.images[0];
   // Las fotos apaisadas llenan el marco; las verticales se contienen y su fondo claro se funde.
   const landscape = cover && cover.height > 0 && cover.width / cover.height >= 1.2;
+  // Los repuestos son fotos reales (no de estudio): la vertical se ve completa y sin márgenes,
+  // sobre una copia difuminada de sí misma que llena el marco.
+  const backdrop = !landscape && isSparePartCategory(product.category.slug);
+  const sizes = featured
+    ? "(min-width: 768px) 50vw, 100vw"
+    : compact
+      ? "(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
+      : "(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw";
   return (
     <article className="group relative flex h-full flex-col overflow-hidden rounded-3xl bg-white ring-1 ring-black/5 transition-[box-shadow,transform] duration-200 hover:-translate-y-1 hover:shadow-[0_24px_48px_-24px_rgb(0_0_0/0.25)]">
       <div className={`photo-surface relative m-2 overflow-hidden rounded-[1.25rem] ${featured ? "aspect-[16/11]" : "aspect-[4/3]"}`}>
+        {cover && backdrop && (
+          <Image
+            src={cover.publicId}
+            alt=""
+            aria-hidden="true"
+            fill
+            sizes={sizes}
+            className="scale-125 object-cover opacity-60 blur-2xl mix-blend-normal!"
+          />
+        )}
         {cover && (
           <Image
             src={cover.publicId}
             alt={cover.alt}
             fill
-            sizes={
-              featured
-                ? "(min-width: 768px) 50vw, 100vw"
-                : compact
-                  ? "(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
-                  : "(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-            }
-            className={`${landscape ? "object-cover" : compact ? "object-contain p-4" : "object-contain p-6"} transition-transform duration-500 group-hover:scale-[1.04]`}
+            sizes={sizes}
+            className={`${
+              landscape
+                ? "object-cover"
+                : backdrop
+                  ? "object-contain mix-blend-normal! drop-shadow-[0_8px_24px_rgb(0_0_0/0.25)]"
+                  : compact
+                    ? "object-contain p-4"
+                    : "object-contain p-6"
+            } transition-transform duration-500 group-hover:scale-[1.04]`}
           />
         )}
         {product.brand && (

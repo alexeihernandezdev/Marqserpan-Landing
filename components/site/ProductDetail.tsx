@@ -1,5 +1,6 @@
 import { ButtonLink } from "@/components/ui/Button";
 import type { CatalogProduct } from "@/lib/content/products";
+import { isSparePartCategory } from "@/lib/content/spare-parts";
 import { ProductGallery } from "./ProductGallery";
 
 type Props = {
@@ -34,7 +35,7 @@ export function ProductDetail({ product, headingLevel = 1, headingId, priority =
           Cotizamos cada pedido con su precio y su plazo. Si no lo tenemos, lo importamos.
         </p>
         <ButtonLink href={`/?producto=${encodeURIComponent(product.slug)}#cotizar`} size="lg" className="sm:self-start">
-          Solicitar cotización de este equipo
+          Solicitar cotización de este {isSparePartCategory(product.category.slug) ? "repuesto" : "equipo"}
         </ButtonLink>
       </div>
     </div>

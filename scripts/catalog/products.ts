@@ -1,6 +1,7 @@
 /**
  * Catálogo inicial a partir del material del negocio (fotos y fichas técnicas de
- * Swedlinghaus, Magister y Fiorini). Sin precios (constitución, Principio I).
+ * Swedlinghaus, Magister y Fiorini) y de la ficha «Descripción repuestos Maqserpan».
+ * Sin precios (constitución, Principio I).
  * Las fotos están en ./images con el nombre <slug>-<n>.jpg, ya en 4:3.
  */
 
@@ -10,7 +11,7 @@ export type CatalogSeedProduct = {
   slug: string;
   name: string;
   /** Marca del fabricante; es la etiqueta y el filtro del catálogo. */
-  brand: string;
+  brand?: string;
   categorySlug: string;
   shortDescription: string;
   description: string;
@@ -25,6 +26,10 @@ export const CATALOG_CATEGORIES: CatalogSeedCategory[] = [
   { name: "Equipos de cafetería", slug: "equipos-de-cafeteria" },
   { name: "Envasado", slug: "envasado" },
   { name: "Equipos de cocina", slug: "equipos-de-cocina" },
+  // Repuestos: el slug empieza por "repuestos" (ver lib/content/spare-parts.ts).
+  { name: "Repuestos para hornos y quemadores", slug: "repuestos-hornos-y-quemadores" },
+  { name: "Repuestos de panadería", slug: "repuestos-de-panaderia" },
+  { name: "Repuestos para máquinas de café", slug: "repuestos-maquinas-de-cafe" },
 ];
 
 const VOLTAJE =
@@ -33,6 +38,9 @@ const VOLTAJE =
 // Equipos propios en el almacén de Maqserpan (publicación de Instagram "Maquinaria industrial disponible").
 const EN_ALMACEN =
   "Equipo disponible en nuestro almacén para entrega inmediata, con garantía y el respaldo técnico de Maqserpan.";
+
+// Repuestos: la duración es aproximada y depende del uso diario, la limpieza y el mantenimiento.
+const DURACION = "Duración aproximada";
 
 export const CATALOG_PRODUCTS: CatalogSeedProduct[] = [
   // ── Rebanadoras Swedlinghaus ────────────────────────────────────────────────
@@ -676,5 +684,494 @@ ${VOLTAJE}`,
       "Rebanadora Senzani vista de la cuchilla",
       "Rebanadora de embutidos Senzani vista de tres cuartos",
     ],
+  },
+
+  // ── Repuestos para hornos y quemadores ──────────────────────────────────────
+  {
+    slug: "bomba-de-gasoil-suntec",
+    name: "Bomba de gasoil Suntec (giro derecho o izquierdo)",
+    brand: "Suntec",
+    categorySlug: "repuestos-hornos-y-quemadores",
+    shortDescription:
+      "Bomba de gasoil europea con electroválvula para quemadores de hornos de panadería. Disponible en giro derecho y giro izquierdo.",
+    description: `Lleva el gasoil a presión hasta la boquilla del quemador en hornos industriales de panadería.
+
+• Origen: europea, fabricada en Francia (Suntec)
+• Cuerpo metálico con electroválvula incorporada y eje de acero
+• Norma DIN 5S001
+• Presión de trabajo de 7 a 25 bar; retorno (by-pass) de 2 bar máx.
+• Disponible en giro derecho y giro izquierdo: elige el mismo sentido de giro del motor de tu quemador
+
+${DURACION}: varios años de servicio si el gasoil llega limpio y el filtro se cambia a tiempo.`,
+    photos: [
+      "Bomba de gasoil Suntec de giro derecho vista de frente",
+      "Bomba de gasoil Suntec de giro izquierdo vista de frente",
+      "Bomba de gasoil Suntec vista lateral con el eje",
+      "Bomba de gasoil Suntec vista posterior con el acople del eje",
+    ],
+  },
+  {
+    slug: "controlador-de-llama-danfoss-bho-72-10",
+    name: "Controlador de llama Danfoss BHO 72.10",
+    brand: "Danfoss",
+    categorySlug: "repuestos-hornos-y-quemadores",
+    shortDescription:
+      "Control de encendido para quemadores de gasoil: apaga el quemador si no detecta llama. 230 V, N.º 057H6102.",
+    description: `Controla el encendido del quemador de gasoil y lo apaga si no detecta llama, para evitar la acumulación de combustible.
+
+• Origen: marca europea (Danfoss, Dinamarca)
+• Modelo BHO 72.10, N.º 057H6102
+• Carcasa plástica de alta resistencia con base de conexión
+• 230 V AC, 50/60 Hz
+• Tiempo de seguridad máx. 10 s
+
+${DURACION}: varios años; se acorta con humedad, polvo o variaciones de voltaje.`,
+    photos: [
+      "Controlador de llama Danfoss BHO 72.10 con su base de conexión",
+      "Base de conexión del controlador de llama Danfoss",
+    ],
+  },
+  {
+    slug: "caja-de-seguridad-honeywell-s89f",
+    name: "Caja de seguridad Honeywell (Resideo) S89F para quemadores a gas",
+    brand: "Honeywell",
+    categorySlug: "repuestos-hornos-y-quemadores",
+    shortDescription:
+      "Control de encendido y detección de llama para quemadores a gas; bloquea el sistema si hay falla. 24 V, certificación CSA / UL.",
+    description: `Gestiona el encendido y la detección de llama en quemadores a gas; si hay falla, bloquea el sistema por seguridad.
+
+• Origen: americana (Honeywell Home / Resideo, EE. UU.), fabricada en México
+• Carcasa plástica con terminales metálicos
+• 24 V, 60 Hz, 0,2 A
+• Encendido de 120 V (1,5 A máx.); válvulas de 24 V (2 A máx.)
+• Un solo intento de encendido; prepurga de 34 s
+• Certificación CSA / UL
+
+${DURACION}: varios años. No debe mojarse: si se moja hay que reemplazarla.`,
+    photos: ["Caja de seguridad Resideo S89F para quemadores a gas"],
+  },
+  {
+    slug: "centralina-brahma-cm11-horno-a-gas",
+    name: "Centralina Brahma CM11 para horno a gas (Salva / Gashor)",
+    brand: "Brahma",
+    categorySlug: "repuestos-hornos-y-quemadores",
+    shortDescription:
+      "Centralita italiana de encendido y control de llama para hornos a gas Salva y Gashor. 230 V, 7 VA.",
+    description: `Centralita de encendido y control de llama para hornos a gas de marcas como Salva y Gashor.
+
+• Origen: italiana (Brahma, Italia)
+• Carcasa plástica negra con regleta de conexión
+• Código 20080005
+• 230 V, 50/60 Hz, 7 VA
+• Tiempo de espera 1,5 s; tiempo de seguridad 10 s
+• RoHS
+
+${DURACION}: varios años con voltaje estable.`,
+    photos: [
+      "Centralina Brahma CM11 con su etiqueta de datos técnicos",
+      "Centralina Brahma CM11 con la regleta de conexión",
+    ],
+  },
+  {
+    slug: "turbina-para-quemador-de-horno-industrial",
+    name: "Turbina para quemador de horno industrial",
+    categorySlug: "repuestos-hornos-y-quemadores",
+    shortDescription:
+      "Turbina tipo jaula de ardilla en acero galvanizado: mueve el aire que el quemador necesita para una buena combustión.",
+    description: `Mueve el aire que necesita el quemador para hacer una buena combustión.
+
+• Chapa de acero galvanizado
+• Tipo jaula de ardilla
+
+${DURACION}: años si se mantiene limpia y balanceada; cuando vibra o hace ruido conviene reemplazarla.`,
+    photos: ["Turbina tipo jaula de ardilla para quemador de horno"],
+  },
+  {
+    slug: "lampara-para-hornos-220v-40w",
+    name: "Lámpara para hornos 220 V / 40 W",
+    categorySlug: "repuestos-hornos-y-quemadores",
+    shortDescription:
+      "Bombillo de alta resistencia con protector de cristal templado apto para 350 °C. El cristal también se vende por separado.",
+    description: `Ilumina la cámara del horno para revisar la cocción sin abrir la puerta.
+
+• Bombillo de alta resistencia de 220 V y 40 W
+• Protector de cristal templado apto para 350 °C
+• El protector de vidrio se vende también por separado
+
+${DURACION}: el bombillo, alrededor de 1.000 horas de encendido; el cristal dura años si no recibe golpes.`,
+    photos: [
+      "Lámpara para horno de 220 V y 40 W con su protector de cristal",
+      "Lámpara para horno vista lateral con la base de conexión",
+      "Protector de cristal templado para lámpara de horno",
+      "Protector de cristal templado visto de frente",
+    ],
+  },
+
+  // ── Repuestos de panadería ──────────────────────────────────────────────────
+  {
+    slug: "lonas-italianas-para-formadora-de-pan",
+    name: "Lonas italianas para formadora de pan",
+    categorySlug: "repuestos-de-panaderia",
+    shortDescription:
+      "Lonas de fieltro italiano que no se pegan a la masa, en 10 medidas desde 22 × 50 hasta 69 × 50 cm.",
+    description: `Banda o tapete de las formadoras de pan: enrolla y da forma a la masa.
+
+• Origen: italianas
+• Fieltro de fibra color crema que no se pega a la masa
+• Medidas disponibles (cm): 22 × 50 · 24 × 50 · 26 × 50 · 30 × 46 · 30 × 50 · 32 × 50 · 56 × 50 · 65 × 60 · 69 × 46 · 69 × 50
+
+¿Tu formadora usa otra medida? Escríbenos y la conseguimos.
+
+${DURACION}: de 6 a 12 meses según la producción diaria y la limpieza.`,
+    photos: [
+      "Lona italiana para formadora de 22 × 50 cm",
+      "Lona italiana para formadora de 24 × 50 cm",
+      "Lona italiana para formadora de 26 × 50 cm",
+      "Lona italiana para formadora de 30 × 46 cm",
+      "Lona italiana para formadora de 30 × 50 cm",
+      "Lona italiana para formadora de 32 × 50 cm",
+      "Lona italiana para formadora de 56 × 50 cm",
+      "Rollos de lona italiana de 65 × 60 cm",
+      "Lona italiana para formadora de 69 × 46 cm",
+      "Rollo de lona italiana de 69 × 50 cm",
+    ],
+  },
+  {
+    slug: "goma-italiana-para-rodillos-de-formadora",
+    name: "Goma italiana para rodillos de formadora",
+    categorySlug: "repuestos-de-panaderia",
+    shortDescription:
+      "Goma acanalada 100 % italiana que recubre los rodillos de madera de la formadora para agarrar la masa sin romperla.",
+    description: `Recubre los rodillos de madera de la formadora para que agarren la masa sin romperla.
+
+• Origen: 100 % italiana
+• Goma blanca acanalada con refuerzo de tela
+
+${DURACION}: de 1 a 2 años en uso normal.`,
+    photos: [
+      "Rollo de goma italiana acanalada para rodillos de formadora",
+      "Goma italiana para rodillos con la cara acanalada a la vista",
+      "Rollo de goma italiana para formadora de pan",
+    ],
+  },
+  {
+    slug: "cuchillas-americanas-para-rebanadora-de-pan",
+    name: "Cuchillas americanas para rebanadora de pan",
+    categorySlug: "repuestos-de-panaderia",
+    shortDescription:
+      "Cuchillas de acero con filo ondulado para cortar el pan de molde en rebanadas parejas en rebanadoras industriales.",
+    description: `Cortan el pan de molde en rebanadas parejas en rebanadoras industriales.
+
+• Origen: americanas
+• Acero con filo ondulado
+• Agujero de fijación en cada extremo
+
+${DURACION}: de 6 a 12 meses según el volumen de corte; cámbielas cuando el pan se rompa o salga con migas.`,
+    photos: [
+      "Cuchillas americanas de filo ondulado para rebanadora de pan",
+      "Cuchillas para rebanadora de pan con agujero de fijación",
+    ],
+  },
+  {
+    slug: "gancho-para-batidora-industrial",
+    name: "Gancho para batidora industrial",
+    categorySlug: "repuestos-de-panaderia",
+    shortDescription:
+      "Gancho de acero cromado para amasar masas duras y medias (pan, pizza) en batidoras planetarias.",
+    description: `Amasa masas duras y medias, como las de pan y pizza, en batidoras planetarias.
+
+• Acero con acabado cromado
+• Pieza de acople maciza
+
+${DURACION}: muchos años si no se golpea ni se dobla.`,
+    photos: [
+      "Gancho cromado para batidora industrial visto de frente",
+      "Gancho cromado para batidora industrial vista lateral",
+    ],
+  },
+  {
+    slug: "paleta-para-batidora-industrial",
+    name: "Paleta para batidora industrial",
+    categorySlug: "repuestos-de-panaderia",
+    shortDescription:
+      "Paleta de metal fundido de una sola pieza para mezclar masas blandas, cremas, rellenos y batidos de pastelería.",
+    description: `Mezcla masas blandas, cremas, rellenos y batidos de pastelería.
+
+• Metal fundido de una sola pieza
+
+${DURACION}: muchos años con buen uso y limpieza.`,
+    photos: ["Paleta de metal fundido para batidora industrial", "Paleta para batidora industrial vista de frente"],
+  },
+  {
+    slug: "forros-para-carros-porta-bandejas",
+    name: "Forros para carros porta bandejas",
+    categorySlug: "repuestos-de-panaderia",
+    shortDescription:
+      "Forros de tela tipo jean hechos a la medida del carro: protegen el pan del polvo, insectos y corrientes de aire.",
+    description: `Cubren el carro porta bandejas para proteger el pan del polvo, los insectos y las corrientes de aire durante el reposo y el traslado.
+
+• Tela tipo jean (mezclilla) resistente
+• Confeccionados a la medida de tu carro
+• Se pueden lavar
+
+${DURACION}: de 1 a 2 años.`,
+    photos: [
+      "Carro porta bandejas cubierto con forro de tela tipo jean",
+      "Forro de tela tipo jean abierto sobre un carro porta bandejas",
+      "Forro tipo jean sobre un carro junto a un horno rotativo",
+      "Carro porta bandejas forrado en el taller",
+      "Forro tipo jean abierto sobre un carro de bandejas de acero",
+      "Forros de tela tipo jean doblados listos para entregar",
+    ],
+  },
+  {
+    slug: "ruedas-3-pulgadas-con-base-giratoria",
+    name: 'Ruedas de 3" con base giratoria',
+    categorySlug: "repuestos-de-panaderia",
+    shortDescription:
+      "Ruedas de poliuretano de 3 pulgadas con base giratoria para carros, mesas y equipos móviles. No marcan el piso.",
+    description: `Para carros porta bandejas, mesas y equipos móviles de panadería.
+
+• Rueda de poliuretano naranja con centro plástico
+• Horquilla y base de acero pintado en negro, con rodamiento de bolas
+• 3 pulgadas (aprox. 7,5 cm) de diámetro
+• Base de 4 agujeros
+
+${DURACION}: varios años; el poliuretano no marca el piso.`,
+    photos: [
+      "Par de ruedas de 3 pulgadas de poliuretano naranja con base giratoria",
+      "Ruedas de 3 pulgadas con base giratoria de 4 agujeros",
+    ],
+  },
+  {
+    slug: "ruedas-4-pulgadas-con-base-giratoria",
+    name: 'Ruedas de 4" con base giratoria en acero inoxidable',
+    categorySlug: "repuestos-de-panaderia",
+    shortDescription:
+      "Ruedas italianas de 4 pulgadas con base de acero inoxidable, para carros que soportan peso y entran al horno.",
+    description: `Para carros porta bandejas y equipos que soportan peso y entran al horno o a zonas húmedas.
+
+• Origen: italianas (Made in Italy)
+• Horquilla y base de acero inoxidable con rodamiento de bolas
+• Rueda negra de alta resistencia
+• 4 pulgadas (aprox. 10 cm) de diámetro
+• Base de 4 agujeros
+
+${DURACION}: muchos años; el acero inoxidable no se oxida.`,
+    photos: [
+      "Rueda de 4 pulgadas con base giratoria de acero inoxidable",
+      "Rueda de 4 pulgadas de acero inoxidable vista lateral",
+    ],
+  },
+  {
+    slug: "guantes-para-hornero",
+    name: 'Guantes para hornero (18" y 23")',
+    categorySlug: "repuestos-de-panaderia",
+    shortDescription:
+      "Guantes largos de cuero tipo carnaza resistentes al calor, para meter y sacar bandejas y carros del horno sin quemarse.",
+    description: `Para meter y sacar bandejas y carros del horno sin quemarse.
+
+• Cuero tipo carnaza resistente al calor, con ribete en la manga
+• Medida de 18 pulgadas (aprox. 46 cm): protege hasta el antebrazo
+• Medida de 23 pulgadas (aprox. 58 cm): protege casi el brazo completo
+
+${DURACION}: de 6 a 12 meses en uso diario; cámbielos si el cuero se endurece o se rompe.`,
+    photos: [
+      "Guantes para hornero de 23 pulgadas puestos hasta el brazo",
+      "Guantes para hornero de 23 pulgadas en uso",
+      "Guantes para hornero de 18 pulgadas puestos hasta el antebrazo",
+      "Guantes para hornero de 18 pulgadas en uso",
+    ],
+  },
+
+  // ── Repuestos para máquinas de café ─────────────────────────────────────────
+  {
+    slug: "bomba-de-agua-magister-fluid-o-tech",
+    name: "Bomba de agua Magister (Fluid-o-Tech)",
+    brand: "Fluid-o-Tech",
+    categorySlug: "repuestos-maquinas-de-cafe",
+    shortDescription:
+      "Bomba italiana de bronce que da la presión de agua para preparar el espresso. Componente certificado NSF.",
+    description: `Da la presión de agua necesaria para preparar el espresso.
+
+• Origen: italiana (Fluid-o-Tech, Italia)
+• Cuerpo de bronce
+• Componente certificado NSF
+
+${DURACION}: varios años si se usa agua filtrada o ablandada.`,
+    photos: ["Bomba de agua de bronce Magister fabricada por Fluid-o-Tech"],
+  },
+  {
+    slug: "centralina-gicar-nrl30-1e-2c-f",
+    name: "Centralina Gicar NRL30/1E-2C/F",
+    brand: "Gicar",
+    categorySlug: "repuestos-maquinas-de-cafe",
+    shortDescription: "Centralina italiana que controla el nivel de agua de la caldera de la máquina de café. 230 V AC.",
+    description: `Controla el nivel de agua de la caldera de la máquina de café.
+
+• Origen: italiana (Gicar)
+• Código 9.1.40.71G
+• 230 V AC ± 15 %, 50/60 Hz, 1,5 VA máx.
+• Trabaja de −20 a 70 °C
+
+${DURACION}: varios años con voltaje estable.`,
+    photos: ["Centralina Gicar NRL30/1E-2C/F para máquina de café"],
+  },
+  {
+    slug: "fresas-para-molino-de-cafe",
+    name: "Cuchillas (fresas) para molino de café",
+    brand: "Nuova Ricambi",
+    categorySlug: "repuestos-maquinas-de-cafe",
+    shortDescription:
+      "Fresas italianas de acero templado que muelen el grano de café al punto que necesita el espresso.",
+    description: `Muelen el grano de café al punto que necesita el espresso.
+
+• Origen: italianas (Nuova Ricambi)
+• Acero templado
+
+${DURACION}: según los kilos molidos; se cambian cuando la molienda pierde uniformidad.`,
+    photos: ["Fresa de acero templado Nuova Ricambi para molino de café"],
+  },
+  {
+    slug: "electrovalvula-para-maquina-de-cafe",
+    name: "Electroválvula para máquina de café (bobina ZA10XET)",
+    categorySlug: "repuestos-maquinas-de-cafe",
+    shortDescription:
+      "Electroválvula de latón con bobina sellada que abre y cierra el paso de agua hacia el grupo o la caldera.",
+    description: `Abre y cierra el paso de agua hacia el grupo o la caldera.
+
+• Cuerpo de latón y bobina sellada ZA10XET
+• 220–230 V a 50 Hz / 208–240 V a 60 Hz
+• Trabajo continuo (ED 100 %), clase F
+• Certificaciones CE y UL
+
+${DURACION}: varios años; la cal es su principal enemigo.`,
+    photos: ["Electroválvula de latón con bobina ZA10XET"],
+  },
+  {
+    slug: "empacadura-para-resistencia-de-caldera",
+    name: "Empacadura para resistencia de caldera",
+    categorySlug: "repuestos-maquinas-de-cafe",
+    shortDescription: "Empacadura libre de asbesto que sella la unión de la resistencia con la caldera para evitar fugas.",
+    description: `Sella la unión de la resistencia con la caldera para evitar fugas.
+
+• Fibra libre de asbesto
+
+${DURACION}: se recomienda colocar una nueva cada vez que se desmonta la resistencia.`,
+    photos: ["Empacaduras libres de asbesto para resistencia de caldera"],
+  },
+  {
+    slug: "filtro-ciego-para-maquina-de-cafe",
+    name: "Filtro ciego para máquina de café",
+    categorySlug: "repuestos-maquinas-de-cafe",
+    shortDescription: "Filtro de acero inoxidable sin perforaciones para hacer el retrolavado y limpiar el grupo.",
+    description: `Se coloca en el portafiltro para hacer el retrolavado y limpiar el grupo.
+
+• Acero inoxidable, sin perforaciones
+
+${DURACION}: muchos años.`,
+    photos: ["Filtros ciegos de acero inoxidable para máquina de café"],
+  },
+  {
+    slug: "filtro-de-ducha-para-maquina-de-cafe",
+    name: "Filtro de ducha para máquina de café",
+    categorySlug: "repuestos-maquinas-de-cafe",
+    shortDescription: "Ducha de acero inoxidable microperforado que reparte el agua de forma pareja sobre el café molido.",
+    description: `Reparte el agua de forma pareja sobre el café molido.
+
+• Acero inoxidable microperforado
+
+${DURACION}: de 6 a 12 meses; cámbielo antes si se tapa o se deforma.`,
+    photos: ["Filtro de ducha de acero inoxidable microperforado"],
+  },
+  {
+    slug: "goma-para-grupo-de-maquina-de-cafe",
+    name: "Goma para grupo de máquina de café",
+    categorySlug: "repuestos-maquinas-de-cafe",
+    shortDescription: "Goma resistente a la temperatura que sella el portafiltro contra el grupo para que no se escape agua.",
+    description: `Sella el portafiltro contra el grupo para que no se escape agua al preparar el café.
+
+• Goma (caucho) resistente a la temperatura
+
+${DURACION}: de 6 a 12 meses según el uso; cámbiela si gotea por los lados.`,
+    photos: ["Gomas para grupo de máquina de café"],
+  },
+  {
+    slug: "portafiltro-manilla-porta-cafe",
+    name: "Manilla porta café (portafiltro)",
+    categorySlug: "repuestos-maquinas-de-cafe",
+    shortDescription:
+      "Portafiltro cromado con mango plástico y filtro de acero inoxidable, con salida sencilla o doble.",
+    description: `Sostiene el café molido y se engancha en el grupo de la máquina.
+
+• Cuerpo metálico cromado y mango plástico
+• Filtro de acero inoxidable
+• Salida sencilla o doble
+
+${DURACION}: muchos años.`,
+    photos: ["Manilla porta café cromada con mango negro y salida doble"],
+  },
+  {
+    slug: "presostato-para-maquina-de-cafe",
+    name: "Presostato para máquina de café",
+    categorySlug: "repuestos-maquinas-de-cafe",
+    shortDescription:
+      "Presostato de latón que mantiene la presión de la caldera encendiendo y apagando la resistencia.",
+    description: `Mantiene la presión de la caldera: apaga y enciende la resistencia según la presión.
+
+• Cuerpo de latón con membrana
+
+${DURACION}: varios años; la cal acorta su vida.`,
+    photos: ["Presostato de latón para caldera de máquina de café"],
+  },
+  {
+    slug: "resistencia-para-caldera-de-maquina-de-cafe",
+    name: "Resistencia para caldera de máquina de café",
+    categorySlug: "repuestos-maquinas-de-cafe",
+    shortDescription: "Resistencia de tubos de cobre con brida de bronce que calienta el agua de la caldera.",
+    description: `Calienta el agua de la caldera.
+
+• Tubos de cobre con brida de bronce
+
+${DURACION}: varios años; dura más con agua ablandada y si nunca trabaja sin agua.`,
+    photos: ["Resistencias de cobre con brida de bronce para caldera"],
+  },
+  {
+    slug: "interruptores-para-maquina-de-cafe",
+    name: "Interruptores (suiches) para máquina de café",
+    categorySlug: "repuestos-maquinas-de-cafe",
+    shortDescription:
+      "Interruptores con o sin luz piloto para el panel de la máquina: encendido, start, café, agua y vapor.",
+    description: `Encendido y mandos del panel de la máquina de café.
+
+• Plástico, con o sin luz piloto
+• Varios modelos: encendido, start, café, agua y vapor
+
+${DURACION}: varios años.`,
+    photos: ["Interruptores de panel para máquina de café con y sin luz piloto"],
+  },
+  {
+    slug: "tubo-de-vapor-para-maquina-de-cafe",
+    name: "Tubo de vapor para máquina de café",
+    categorySlug: "repuestos-maquinas-de-cafe",
+    shortDescription: "Lanza de vapor de acero cromado con protector de goma para calentar y espumar la leche.",
+    description: `Calienta y espuma la leche.
+
+• Acero cromado con protector de goma
+
+${DURACION}: muchos años si se purga y limpia después de cada uso.`,
+    photos: ["Tubo de vapor cromado con protector de goma"],
+  },
+  {
+    slug: "valvula-de-laton-para-maquina-de-cafe",
+    name: "Válvula de latón para máquina de café",
+    categorySlug: "repuestos-maquinas-de-cafe",
+    shortDescription: "Válvula de latón para la conexión y el control del paso de agua o vapor en la máquina de café.",
+    description: `Conexión y control del paso de agua o vapor en la máquina de café.
+
+• Latón
+
+${DURACION}: varios años.`,
+    photos: ["Válvulas de latón para máquina de café"],
   },
 ];
