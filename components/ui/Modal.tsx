@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useEffect, useRef, type ReactNode } from "react";
+import { useLayoutEffect, useRef, type ReactNode } from "react";
 import { CloseIcon } from "./icons";
 
 type ModalProps = { labelledBy: string; children: ReactNode };
@@ -14,9 +14,14 @@ export function Modal({ labelledBy, children }: ModalProps) {
   const router = useRouter();
   const dialogRef = useRef<HTMLDialogElement>(null);
 
-  useEffect(() => {
+  // Con cacheComponents, Next oculta la ruta anterior con <Activity> en vez de desmontarla.
+  // Si el dialog no se cierra al ocultarse, queda con `open` puesto y al volver a la misma
+  // ficha no se llama showModal(): la URL cambia pero la ventana no aparece.
+  useLayoutEffect(() => {
     const dialog = dialogRef.current;
-    if (dialog && !dialog.open) dialog.showModal();
+    if (!dialog) return;
+    if (!dialog.open) dialog.showModal();
+    return () => dialog.close();
   }, []);
 
   return (
