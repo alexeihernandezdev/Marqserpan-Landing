@@ -217,6 +217,26 @@
     mix-blend-mode: darken;
   }
 
+  /* Tira horizontal desplazable sin barra visible (miniaturas de la galería). */
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Cambio de foto en la galería: aparece suave (sin movimiento con «reducir movimiento»). */
+  .gallery-fade {
+    animation: gallery-fade 220ms ease-out;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .gallery-fade {
+      animation: none;
+    }
+  }
+
   /* Número grande de fondo para listas numeradas (01, 02…). */
   .num-outline {
     font-family: var(--font-display);
@@ -649,6 +669,15 @@
   }
   50% {
     transform: translateY(4px);
+    opacity: 1;
+  }
+}
+
+@keyframes gallery-fade {
+  from {
+    opacity: 0;
+  }
+  to {
     opacity: 1;
   }
 }

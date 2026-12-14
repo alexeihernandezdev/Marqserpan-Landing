@@ -36,19 +36,20 @@ export function Modal({ labelledBy, children }: ModalProps) {
         // Clic en el fondo (fuera del contenido) cierra la ventana.
         if (event.target === dialogRef.current) router.back();
       }}
-      className="m-auto max-h-[92dvh] w-[min(100%-1rem,64rem)] overflow-y-auto rounded-lg bg-white p-0 text-carbon shadow-2xl backdrop:bg-carbon/70"
+      className="m-auto max-h-[92dvh] w-[min(100%-1rem,72rem)] overflow-y-auto overscroll-contain rounded-3xl bg-white p-0 text-carbon shadow-2xl outline-none backdrop:bg-carbon/70 backdrop:backdrop-blur-sm"
     >
-      <div className="sticky top-0 z-10 flex justify-end bg-white/90 p-2 backdrop-blur">
+      {/* Botón flotante: no ocupa alto y sigue a la vista al desplazarse. */}
+      <div className="sticky top-0 z-20 h-0">
         <button
           type="button"
           onClick={() => router.back()}
-          className="flex size-11 items-center justify-center rounded-full hover:bg-hueso"
+          className="absolute right-3 top-3 flex size-11 items-center justify-center rounded-full bg-white/90 text-carbon shadow-md ring-1 ring-black/5 backdrop-blur transition hover:bg-hueso"
           aria-label="Cerrar"
         >
           <CloseIcon className="size-6" />
         </button>
       </div>
-      <div className="px-5 pb-8 sm:px-8">{children}</div>
+      <div className="px-4 pb-6 pt-16 sm:px-8 sm:pb-8 lg:px-10 lg:pb-10">{children}</div>
     </dialog>
   );
 }
